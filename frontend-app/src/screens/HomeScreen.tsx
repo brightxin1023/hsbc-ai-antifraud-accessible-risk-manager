@@ -94,7 +94,8 @@ export default function HomeScreen({ isFrozen, userPhone, onLogout, transactions
 
   return (
     <View style={{ flex: 1 }}>
-      <ScrollView style={styles.container} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
+      {/* 修复：将底部 paddingBottom 从 40 增加到 100，确保最下方按钮不被导航栏遮挡 */}
+      <ScrollView style={styles.container} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 100 }}>
         
         {isFrozen && (
           <View style={styles.frozenBanner} accessibilityLiveRegion="polite">
