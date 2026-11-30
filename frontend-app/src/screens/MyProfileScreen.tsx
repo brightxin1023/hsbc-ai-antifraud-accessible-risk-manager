@@ -242,7 +242,7 @@ export default function MyProfileScreen({ userPhone, onLogout, emergencyContact,
           {/* 修复右侧日期被截断，增加 flex 1 限制左侧宽度 */}
           <View style={{ flex: 1 }}>
             <Text style={styles.pageTitle} accessibilityRole="header">我的</Text>
-            <Text style={styles.pageSubtitle}>账户管理与安全保障</Text>
+            <Text style={styles.pageSubtitle}>账户与安全保障</Text>
           </View>
           <View style={styles.dateContainer}>
             <Text style={{ fontSize: 20, marginRight: 6 }} accessible={false}>📅</Text>
