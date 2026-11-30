@@ -1,4 +1,6 @@
-//云端生产环境后端接口地址。已部署至 Vercel Serverless 平台，以便评委在任何网络环境下（无需保持本地电脑开机）都能真实体验完整的 AI 语义检测与 SMTP 真实邮件发送功能。
+// 云端生产环境后端接口地址。已部署至 Vercel Serverless 平台。
+// 注意：使用自定义域名（阿里云）替代默认的 *.vercel.app 域名，
+// 以优化中国大陆地区的网络连通性与访问延迟（解决默认域名可能存在的DNS污染/被墙问题）。
 export const BASE_URL = 'https://www.aiantifraudmanager.online';
 
 /**
