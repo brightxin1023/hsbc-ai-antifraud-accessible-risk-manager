@@ -39,7 +39,7 @@ export default function MyProfileScreen({ userPhone, onLogout, emergencyContact,
   // 客服信息发送 Modal 状态
   const [messageModalVisible, setMessageModalVisible] = useState(false);
   const [messageText, setMessageText] = useState('');
-  const [msgError, setMsgError] = useState(''); // 👈 新增错误提示状态
+  const [msgError, setMsgError] = useState(''); // 新增错误提示状态
 
   const today = new Date();
   const dateString = `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日`;
@@ -202,13 +202,13 @@ export default function MyProfileScreen({ userPhone, onLogout, emergencyContact,
 
   const handleSOSMessage = () => {
     setMessageText('');
-    setMsgError(''); // 👈 打开时清空错误
+    setMsgError(''); // 打开时清空错误
     setMessageModalVisible(true);
   };
 
   const submitSOSMessage = () => {
     if (!messageText.trim()) {
-      // 👈 不再弹新窗，直接显示红字
+      // 不再弹新窗，直接显示红字
       return setMsgError("请输入您要发送的内容。");
     }
     setMsgError('');
@@ -239,13 +239,15 @@ export default function MyProfileScreen({ userPhone, onLogout, emergencyContact,
       <ScrollView style={styles.container} showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         
         <View style={styles.headerBox}>
-          <View>
+          {/* 修复右侧日期被截断，增加 flex 1 限制左侧宽度 */}
+          <View style={{ flex: 1 }}>
             <Text style={styles.pageTitle} accessibilityRole="header">我的</Text>
             <Text style={styles.pageSubtitle}>账户管理与安全保障</Text>
           </View>
           <View style={styles.dateContainer}>
             <Text style={{ fontSize: 20, marginRight: 6 }} accessible={false}>📅</Text>
-            <Text style={styles.dateText} accessibilityLabel={`今天是${dateString}`}>{dateString}</Text>
+            {/* 限制文本行数防止换行破坏布局 */}
+            <Text style={styles.dateText} numberOfLines={1} accessibilityLabel={`今天是${dateString}`}>{dateString}</Text>
           </View>
         </View>
 
@@ -421,13 +423,13 @@ export default function MyProfileScreen({ userPhone, onLogout, emergencyContact,
             <Text style={styles.msgModalTitle} accessibilityRole="header">✉️ 发送信息给人工客服</Text>
             <Text style={styles.msgModalSubtitle}>请描述您的问题或需要协助的事项，客服将尽快处理。</Text>
             <TextInput
-              style={[styles.msgModalInput, msgError ? { borderColor: '#D32F2F' } : {}]} // 👈 错误时边框变红
+              style={[styles.msgModalInput, msgError ? { borderColor: '#D32F2F' } : {}]} // 错误时边框变红
               multiline
               numberOfLines={4}
               placeholder="请输入您想对客服说的话..."
               placeholderTextColor="#767676"
               value={messageText}
-              onChangeText={(text) => { setMessageText(text); setMsgError(''); }} // 👈 输入时清空错误
+              onChangeText={(text) => { setMessageText(text); setMsgError(''); }} // 输入时清空错误
               accessibilityLabel="客服信息输入框"
             />
             {msgError ? <Text style={{ color: '#D32F2F', fontSize: 16, marginBottom: 10, alignSelf: 'flex-start' }}>{msgError}</Text> : null}

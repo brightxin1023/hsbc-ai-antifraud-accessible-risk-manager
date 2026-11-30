@@ -26,7 +26,7 @@ export default function TransferScreen({ onFreeze, onUnfreeze, addTransaction, u
   const [alertConfig, setAlertConfig] = useState<any>({ visible: false });
   const [messageModalVisible, setMessageModalVisible] = useState(false);
   const [messageText, setMessageText] = useState('');
-  const [msgError, setMsgError] = useState(''); // 👈 新增错误提示状态
+  const [msgError, setMsgError] = useState(''); // 新增错误提示状态
   
   const scrollViewRef = useRef<any>(null);
 
@@ -82,7 +82,7 @@ export default function TransferScreen({ onFreeze, onUnfreeze, addTransaction, u
   // 提交文本申诉
   const submitAppealMessage = () => {
     if (!messageText.trim()) {
-      // 👈 不再弹新窗，直接显示红字
+      // 不再弹新窗，直接显示红字
       return setMsgError("请输入您要发送的内容。");
     }
     setMsgError('');
@@ -118,7 +118,7 @@ export default function TransferScreen({ onFreeze, onUnfreeze, addTransaction, u
             text: "✉️ 发送信息",
             onPress: () => {
               setMessageText('');
-              setMsgError(''); // 👈 打开时清空
+              setMsgError(''); // 打开时清空
               setAlertConfig((prev: any) => ({ ...prev, visible: false }));
               setTimeout(() => {
                 setMessageModalVisible(true);
@@ -213,7 +213,7 @@ export default function TransferScreen({ onFreeze, onUnfreeze, addTransaction, u
             text: "✉️ 发送信息",
             onPress: () => {
               setMessageText('');
-              setMsgError(''); // 👈 打开时清空
+              setMsgError(''); // 打开时清空
               setAlertConfig((prev: any) => ({ ...prev, visible: false }));
               setTimeout(() => {
                 setMessageModalVisible(true);
@@ -240,7 +240,8 @@ export default function TransferScreen({ onFreeze, onUnfreeze, addTransaction, u
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
         <ScrollView 
           ref={scrollViewRef} 
-          contentContainerStyle={styles.container} 
+          // 修复页面无法下拉，增加底部 padding 确保可滚动
+          contentContainerStyle={{ ...styles.container, paddingBottom: 100 }} 
           showsVerticalScrollIndicator={false} 
           keyboardDismissMode="on-drag" 
           keyboardShouldPersistTaps="handled"
@@ -366,13 +367,13 @@ export default function TransferScreen({ onFreeze, onUnfreeze, addTransaction, u
             <Text style={styles.msgModalTitle} accessibilityRole="header">✉️ 发送信息给人工客服</Text>
             <Text style={styles.msgModalSubtitle}>请描述您的问题或申诉理由，人工客服将尽快处理。</Text>
             <TextInput
-              style={[styles.msgModalInput, msgError ? { borderColor: '#D32F2F' } : {}]} // 👈 错误时边框变红
+              style={[styles.msgModalInput, msgError ? { borderColor: '#D32F2F' } : {}]} // 错误时边框变红
               multiline
               numberOfLines={4}
               placeholder="请输入您的申诉信息..."
               placeholderTextColor="#767676"
               value={messageText}
-              onChangeText={(text) => { setMessageText(text); setMsgError(''); }} // 👈 输入时清空错误
+              onChangeText={(text) => { setMessageText(text); setMsgError(''); }} // 输入时清空错误
               accessibilityLabel="申诉信息输入框"
             />
             {msgError ? <Text style={{ color: '#D32F2F', fontSize: 16, marginBottom: 10, alignSelf: 'flex-start' }}>{msgError}</Text> : null}
@@ -400,7 +401,7 @@ export default function TransferScreen({ onFreeze, onUnfreeze, addTransaction, u
 }
 
 const styles = StyleSheet.create({
-  container: { flexGrow: 1, padding: 20, paddingBottom: 40 },
+  container: { flexGrow: 1, padding: 20, paddingBottom: 100 }, // 修复无法下拉，增加 paddingBottom
   pageTitle: { fontSize: 28, fontWeight: 'bold', color: '#333', marginTop: 10 },
   pageSubtitle: { fontSize: 18, color: '#666', marginBottom: 25 },
   formCard: { backgroundColor: 'white', borderRadius: 16, padding: 20, marginBottom: 20, elevation: 2 },
@@ -410,7 +411,7 @@ const styles = StyleSheet.create({
   amountWrapper: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: '#eee', marginBottom: 10, paddingVertical: 12, minHeight: 65 },
   currencySymbol: { fontSize: 32, fontWeight: 'bold', marginRight: 10, color: '#333' },
   amountInput: { fontSize: 42, fontWeight: 'bold', flex: 1, color: '#333' },
-  textArea: { borderWidth: 1, borderColor: '#eee', borderRadius: 8, padding: 15, fontSize: 22, minHeight: 120, marginBottom: 10, backgroundColor: '#fafafa', color: '#333' },
+  textArea: { borderWidth: 1, borderColor: '#eee', borderRadius: 8, padding: 15, fontSize: 22, minHeight: 100, marginBottom: 10, backgroundColor: '#fafafa', color: '#333' }, // 稍微缩小 minHeight 适配大字号
   actionBtn: { backgroundColor: '#D32F2F', padding: 22, borderRadius: 12, alignItems: 'center', marginBottom: 15, minHeight: 60 },
   buttonText: { color: 'white', fontSize: 22, fontWeight: 'bold' },
   securityTip: { fontSize: 16, color: '#666', textAlign: 'center', marginBottom: 20, lineHeight: 24 },

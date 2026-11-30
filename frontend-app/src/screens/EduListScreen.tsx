@@ -107,7 +107,8 @@ export default function EduListScreen({ onSelectArticle }: { onSelectArticle: (a
             </Pressable>
           );
         })}
-        <View style={{ height: 40 }} />
+        {/* 修复底部卡片被遮挡，增加底部占位高度 */}
+        <View style={{ height: 120 }} />
       </ScrollView>
     </View>
   );

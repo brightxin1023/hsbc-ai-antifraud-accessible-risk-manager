@@ -20,7 +20,7 @@ export default function HomeScreen({ isFrozen, userPhone, onLogout, transactions
   const [alertConfig, setAlertConfig] = useState<any>({ visible: false });
   const [messageModalVisible, setMessageModalVisible] = useState(false);
   const [messageText, setMessageText] = useState('');
-  const [msgError, setMsgError] = useState(''); // 👈 新增错误提示状态
+  const [msgError, setMsgError] = useState(''); // 新增错误提示状态
 
   const showAlert = (title: string, message: string, buttons: any[] = [{ text: 'OK' }]) => {
     setAlertConfig({ visible: true, title, message, buttons });
@@ -48,13 +48,13 @@ export default function HomeScreen({ isFrozen, userPhone, onLogout, transactions
 
   const handleAppealMessage = () => {
     setMessageText('');
-    setMsgError(''); // 👈 打开时清空错误
+    setMsgError(''); // 打开时清空错误
     setMessageModalVisible(true);
   };
 
   const submitAppealMessage = () => {
     if (!messageText.trim()) {
-      // 👈 不再弹新窗，直接显示红字
+      // 不再弹新窗，直接显示红字
       return setMsgError("请输入您要发送的内容。");
     }
     setMsgError('');
@@ -198,13 +198,13 @@ export default function HomeScreen({ isFrozen, userPhone, onLogout, transactions
             <Text style={styles.modalTitle} accessibilityRole="header">✉️ 发送信息给人工客服</Text>
             <Text style={styles.modalSubtitle}>请描述您的问题或申诉理由，客服将尽快处理。</Text>
             <TextInput
-              style={[styles.modalInput, msgError ? { borderColor: '#D32F2F' } : {}]} // 👈 错误时边框变红
+              style={[styles.modalInput, msgError ? { borderColor: '#D32F2F' } : {}]} // 错误时边框变红
               multiline
               numberOfLines={4}
               placeholder="请输入您的申诉信息..."
               placeholderTextColor="#767676"
               value={messageText}
-              onChangeText={(text) => { setMessageText(text); setMsgError(''); }} // 👈 输入时清空错误
+              onChangeText={(text) => { setMessageText(text); setMsgError(''); }} // 输入时清空错误
               accessibilityLabel="申诉信息输入框"
             />
             {msgError ? <Text style={{ color: '#D32F2F', fontSize: 16, marginBottom: 10, alignSelf: 'flex-start' }}>{msgError}</Text> : null}
@@ -244,10 +244,12 @@ const styles = StyleSheet.create({
   listContainer: { backgroundColor: 'white', borderRadius: 12, overflow: 'hidden', marginBottom: 20 },
   listItem: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: 20 },
   listItemBorder: { borderBottomWidth: 1, borderBottomColor: '#f0f0f0' },
-  txLeft: { flex: 1 },
-  txTitle: { fontSize: 20, fontWeight: '600', color: '#333', marginRight: 8 },
+  // 修复长文本溢出，增加 flexShrink 限制
+  txLeft: { flex: 1, flexShrink: 1, marginRight: 10 },
+  txTitle: { fontSize: 20, fontWeight: '600', color: '#333', flexWrap: 'wrap' },
   txTime: { fontSize: 16, color: '#666', marginTop: 8 }, 
-  amountContainer: { flexDirection: 'row', alignItems: 'center' },
+  // 防止金额被挤压
+  amountContainer: { flexDirection: 'row', alignItems: 'center', flexShrink: 0, paddingLeft: 10 },
   customMinusSign: { width: 14, height: 2.5, backgroundColor: '#333', marginRight: 6, borderRadius: 1 },
   customPlusWrapper: { width: 14, height: 14, justifyContent: 'center', alignItems: 'center', marginRight: 6 },
   plusHorizontal: { position: 'absolute', width: 14, height: 2.5, backgroundColor: '#2E7D32', borderRadius: 1 },
