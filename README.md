@@ -54,7 +54,7 @@
 - **后端 (Backend)**：Python 3.11 + FastAPI + Pydantic。
 - **数据库 (Database)**：通过 Vercel 集成托管的 **Neon Serverless PostgreSQL**。结合 `SQLAlchemy` 异步 ORM 与 `asyncpg` 驱动，实现云端鉴权数据的高可用持久化。
 - **AI 与 RAG**：DeepSeek API + 本地涉诈剧本知识库匹配（`scams.json`）。
-- **云架构演进：目前已完成基于 Vercel 的 Serverless 生产级部署（搭配 Neon 云数据库），实现全自动化发布。未来为应对银行级高并发与深度定制需求，规划平滑迁移至 AWS 全栈 Serverless 生态（API Gateway + Lambda + DynamoDB）。
+- **云架构演进**：目前已完成基于 Vercel 的 Serverless 生产级部署（搭配 Neon 云数据库），实现全自动化发布。未来为应对银行级高并发与深度定制需求，规划平滑迁移至 AWS 全栈 Serverless 生态（API Gateway + Lambda + DynamoDB）。
 
 ### 🧪 自动化测试与 CI/CD 流水线
 本项目具备大厂级工程规范，已接入 GitHub Actions 与 Vercel 自动化流水线：
